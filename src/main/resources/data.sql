@@ -1,0 +1,1 @@
+INSERT INTO admins(full_name,phone_number,email,password) values ('super admin','9876543210','admin@viewin.com','root');
