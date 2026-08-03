@@ -25,7 +25,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -36,7 +35,6 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Data
 @Builder
 public class Candidate {
 	@Id
@@ -54,8 +52,8 @@ public class Candidate {
 
 	@NotBlank(message = "phonenumber is require")
 	@Pattern(regexp = "^[6-9]\\d{9}", message = "phone number must contain 10 digits")
-	@Column(nullable = false, unique = true, length = 15)
-	private String phonenumber;
+	@Column(name = "phone_number",nullable = false, unique = true, length = 15)
+	private String phoneNumber;
 
 	@Column(length = 100)
 	private String qualification;
