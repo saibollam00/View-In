@@ -1,6 +1,7 @@
 package com.viewin.www.entity;
 
 import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,60 +10,114 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "admins")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-
 public class Admin {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
 
-	@NotBlank(message = "Full name is Required")
-	@Column(name = "full_name", nullable = false, length = 100)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	private String fullname;
+    @Column(name = "full_name", nullable = false, length = 100)
+    private String fullName;
 
-	@NotBlank(message = "phone number is required")
-	@Pattern(regexp = "^[6-9]\\d{9}$", message = "phone must contain 10 digits")
+    @Column(name = "phone_number", nullable = false, unique = true, length = 15)
+    private String phoneNumber;
 
-	private String phonenumber;
+    @Column(name = "email", nullable = false, unique = true, length = 100)
+    private String email;
 
-	@NotBlank(message = "Email is required")
-	@Column(nullable = false, unique = true, length = 100)
+    @Column(name = "password", nullable = false, length = 225)
+    private String password;
 
-	private String email;
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
 
-	@NotBlank(message = " password is required")
-	@Column(nullable = false, length = 225)
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
-	private String password;
 
-	@Column(name = "craeted_at", updatable = false)
-	private LocalDateTime createdAt;
+    // =========================
+    // GETTERS
+    // =========================
 
-	@Column(name = "updated_at")
-	private LocalDateTime updatedAt;
+    public Long getId() {
+        return id;
+    }
 
-	@PrePersist
-	public void onCreate() {
-		createdAt = LocalDateTime.now();
-		updatedAt = LocalDateTime.now();
-	}
+    public String getFullName() {
+        return fullName;
+    }
 
-	@PreUpdate
-	public void onUpdate() {
-		updatedAt = LocalDateTime.now();
-	}
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+
+
+    }
+
+
+    // =========================
+    // SETTERS
+    // =========================
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+
+    // =========================
+    // JPA TIMESTAMPS
+    // =========================
+
+    @PrePersist
+    public void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }

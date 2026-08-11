@@ -9,19 +9,16 @@ import com.viewin.www.entity.Admin;
 
 @Repository
 public interface AdminRepository extends JpaRepository<Admin, Long> {
-	// login using email
-	Optional<Admin> findByEmail(String email);
 
-	// login using phone number
-	Optional<Admin> findByPhonenumber(String phonenumber);
+    // Find admin by email
+    Optional<Admin> findByEmail(String email);
 
-	// check if email already exists
+    // Find admin by phone number
+    Optional<Admin> findByPhoneNumber(String phoneNumber);
 
-	boolean existsByEmail(String email);
+    // Check whether email already exists
+    boolean existsByEmail(String email);
 
-	// check if phone number exists
-
-	boolean existsByphonenumber(String phonenumber);
-	
-
+    // Check whether phone number already exists
+    boolean existsByPhoneNumber(String phoneNumber);
 }
